@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Forever Valentine</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Poppins:wght@300;400&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff758f;
+            --bg: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font-family: 'Poppins', sans-serif;
+            color: #590d22;
+            scroll-behavior: smooth;
+        }
+
+        /* Background Floating Hearts */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: var(--primary);
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--secondary);
+        }
+
+        /* Countdown Timer */
+        .timer-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .timer-unit {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .timer-unit span:first-child {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Love Letter Cards */
+        .reasons-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            width: 90%;
+            padding: 20px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .reason-card {
+            flex: 0 0 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            scroll-snap-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 5px solid var(--primary);
+        }
+
+        /* The Big Button */
+        .proposal-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.4);
+            transition: 0.3s;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .proposal-btn:hover {
+            transform: scale(1.1);
+            background: #c9184a;
+        }
+
+        #noBtn {
+            position: absolute;
+            background: #6c757d;
+            border-radius: 50px;
+            padding: 10px 30px;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+
+        #success {
+            display: none;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <section>
+        <h1>To My Everything...</h1>
+        <p>I have loved you for exactly:</p>
+        <div class="timer-container" id="timer">
+            <div class="timer-unit"><span id="days">00</span><span>Days</span></div>
+            <div class="timer-unit"><span id="hours">00</span><span>Hours</span></div>
+            <div class="timer-unit"><span id="mins">00</span><span>Mins</span></div>
+            <div class="timer-unit"><span id="secs">00</span><span>Secs</span></div>
+        </div>
+        <p style="margin-top: 40px; font-style: italic;">Scroll down, I have a surprise...</p>
+    </section>
+
+    <section style="background: #ffccd5;">
+        <h2>Why I Love You</h2>
+        <div class="reasons-container">
+            <div class="reason-card">
+                <h3>Your Smile</h3>
+                <p>It brightens even my darkest days.</p>
+            </div>
+            <div class="reason-card">
+                <h3>Your Kindness</h3>
+                <p>The way you care for everyone around you.</p>
+            </div>
+            <div class="reason-card">
+                <h3>Our Laughs</h3>
+                <p>The inside jokes that only we understand.</p>
+            </div>
+            <div class="reason-card">
+                <h3>Your Heart</h3>
+                <p>You are the most beautiful soul I've ever met.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="question-section">
+        <h2>Now, I have one very important question...</h2>
+        <div
+            style="position: relative; height: 300px; width: 100%; display: flex; justify-content: center; align-items: center;">
+            <button class="proposal-btn" id="yesBtn" onclick="marryMe()">Will You Be My Valentine Forever?</button>
+            <button id="noBtn" onmouseover="moveNo()">No</button>
+        </div>
+    </section>
+
+    <section id="success">
+        <h1 style="font-size: 6rem;">YES! ❤️</h1>
+        <div class="timer-container" style="background: none; box-shadow: none;">
+            <p style="font-size: 2rem;">I promise to love you, cherish you, and make you laugh every single day for the
+                rest of our lives.</p>
+        </div>
+        <div style="font-size: 5rem;">💍🌹🥂</div>
+    </section>
+
+    <script>
+        // 1. COUNTDOWN TIMER SETTINGS
+        // Put your "Anniversary" or "Start Date" here: Year, Month (0-11), Day
+        const startDate = new Date(2023, 0, 1); // Example: Jan 1st, 2023
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / 1000 / 60) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').innerText = d;
+            document.getElementById('hours').innerText = h;
+            document.getElementById('mins').innerText = m;
+            document.getElementById('secs').innerText = s;
+        }
+        setInterval(updateTimer, 1000);
+
+        // 2. NO BUTTON JUMP
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // 3. THE "YES" CELEBRATION
+        function marryMe() {
+            document.getElementById('question-section').classList.add('hidden');
+            document.getElementById('success').style.display = 'flex';
+
+            // Endless Confetti
+            var end = Date.now() + (15 * 1000);
+            var colors = ['#ff4d6d', '#ffffff', '#ffb3c1'];
+
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: colors });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: colors });
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+    </script>
+</body>
+
+</html>
